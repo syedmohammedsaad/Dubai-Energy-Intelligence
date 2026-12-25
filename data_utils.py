@@ -15,15 +15,11 @@ def read_energy_file(uploaded_file):
 
 def parse_period(series):
     raw=series.astype(str).str.strip()
-    parsed=pd.to_datetime(raw,errors="coerce")
+    # format='mixed' handles year, year-month and full ISO dates in one column.
+    parsed=pd.to_datetime(raw,errors="coerce",format="mixed")
     missing=parsed.isna()
     if missing.any():
-        year_month=pd.to_datetime(raw[missing],format="%Y-%m",errors="coerce")
-        parsed.loc[missing]=year_month
-    missing=parsed.isna()
-    if missing.any():
-        year_only=pd.to_datetime(raw[missing],format="%Y",errors="coerce")
-        parsed.loc[missing]=year_only
+        parsed.loc[missing]=pd.to_datetime(raw[missing],format="%Y",errors="coerce")
     return parsed
 
 def prepare_energy_observations(raw,period_col,value_col):
