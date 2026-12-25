@@ -27,6 +27,19 @@ Internet access is required for official-data retrieval.
 ## Important scope boundary
 This is a UAE public-statistics analytics product, not a DEWA customer portal or building-energy management system. It does not claim to detect individual-building leaks, estimate tenant bills, or train building-level demand models unless suitable real building-meter data is separately obtained and explicitly loaded.
 
+## Dashboard preview
+
+![DUBAI ENERGY INTELLIGENCE interface preview](assets/dashboard-preview.svg)
+
+> This is an illustrative interface preview, not a screenshot of a running deployment. Charts and metrics populate only after the app connects to or receives the official source data.
+
+## Deployment
+
+- **Target Streamlit URL:** [https://dubai-energy-intelligence.streamlit.app](https://dubai-energy-intelligence.streamlit.app) — reserved as the intended public URL; it is **not live until Community Cloud deployment is completed**.
+- **Deploy from GitHub:** [Open Streamlit Community Cloud](https://share.streamlit.io/).
+- Entrypoint: `app.py` · Branch: `main` · Dependencies: `requirements.txt`.
+- Step-by-step instructions: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 ## Stack
 Python · Streamlit · Pandas · Plotly · Requests · SDMX
 
