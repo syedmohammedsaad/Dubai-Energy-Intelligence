@@ -5,6 +5,9 @@ An analyst-facing dashboard for exploring published UAE government electricity a
 
 > **Data integrity:** Upload an official CSV/XLSX export from UAE.Stat. The app does not fabricate meter readings, consumption values or emissions estimates. It does not currently call the FCSC API automatically.
 
+## Live deployment
+[Open Dubai Energy Intelligence](https://dubai-energy-intelligence-zve3fdki6whbjgkfstlbci.streamlit.app/)
+
 ## Questions it supports
 - How do published electricity and generation indicators change over time?
 - How do official series compare across available geographies and categories?
@@ -32,8 +35,7 @@ Upload a real official UAE.Stat CSV/XLSX export. Map the time period and observa
 
 ## Deployment
 - Entrypoint: `app.py` · Branch: `main` · Dependencies: `requirements.txt`.
-- [Deploy with Streamlit Community Cloud](https://share.streamlit.io/).
-- Intended URL: `https://dubai-energy-intelligence.streamlit.app` (only valid if available and assigned during deployment).
+- [Streamlit Community Cloud](https://share.streamlit.io/).
 
 ## Scope boundaries
 This is a UAE public-statistics analytics product, not a DEWA customer portal or building-energy management system. It does not provide building smart-meter readings, leak detection, tenant bills or carbon emissions unless suitable source data and emissions factors are separately supplied.
