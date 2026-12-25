@@ -1,47 +1,42 @@
 # Dubai Energy Intelligence
 ### UAE energy transition & electricity analytics | Official measured statistics
 
-A sustainability and energy-market intelligence dashboard using published UAE government electricity and renewable-energy statistics. It focuses on credible national/emirate-level trends rather than pretending to have access to private building smart meters.
+An analyst-facing dashboard for exploring published UAE government electricity and renewable-energy statistics from genuine FCSC / UAE.Stat exports.
 
-> **Data integrity:** The dashboard retrieves official FCSC/UAE.Stat electricity series through the SDMX API where available. It does not generate building meter readings, water consumption or emissions estimates from invented records. The dashboard clearly labels the geographic and sector coverage provided by each selected series.
+> **Data integrity:** Upload an official CSV/XLSX export from UAE.Stat. The app does not fabricate meter readings, consumption values or emissions estimates. It does not currently call the FCSC API automatically.
 
 ## Questions it supports
-- How is published electricity consumption changing over time?
-- How do generation, consumption and renewable-energy indicators evolve?
-- Which official series show the strongest change?
-- What does the published evidence imply for energy planning and sustainability reporting?
+- How do published electricity and generation indicators change over time?
+- How do official series compare across available geographies and categories?
+- What are the unit, period and coverage of the selected source series?
+
+## Official sources
+- [UAE.Stat](https://uaestat.fcsc.gov.ae/en)
+- [FCSC electricity statistical explorer](https://uaestat.fcsc.gov.ae/?fc=FCSC+-+Statistical+Hierarchy&fs%5B0%5D=FCSC+-+Statistical+Hierarchy%2C0%7CElectricity%23ENG_EL%23&lc=en)
+- [Data.Dubai](https://data.dubai/)
+- Example catalogue dataflows shown in the app: `DF_CE` (Consumed Electricity) and `DF_ELECTR_CON` (Electricity Generation). Confirm current availability, unit, geography and coverage in UAE.Stat before exporting.
 
 ## Run
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
-Internet access is required for official-data retrieval.
 
-## Official sources
-- UAE.Stat: https://uaestat.fcsc.gov.ae/en
-- FCSC electricity statistical explorer: https://uaestat.fcsc.gov.ae/?fc=FCSC+-+Statistical+Hierarchy&fs%5B0%5D=FCSC+-+Statistical+Hierarchy%2C0%7CElectricity%23ENG_EL%23&lc=en
-- Data.Dubai: https://data.dubai/
-- The FCSC catalogue lists electricity, renewable energy, oil and gas and environmental series. Exact geography, unit and time coverage vary by dataflow and are displayed in the source metadata.
-
-## Important scope boundary
-This is a UAE public-statistics analytics product, not a DEWA customer portal or building-energy management system. It does not claim to detect individual-building leaks, estimate tenant bills, or train building-level demand models unless suitable real building-meter data is separately obtained and explicitly loaded.
+## Input
+Upload a real official UAE.Stat CSV/XLSX export. Map the time period and observation value, then optionally map category, geography and unit. The app does not combine unlike units or infer missing values.
 
 ## Dashboard preview
+![Dubai Energy Intelligence interface preview](assets/dashboard-preview.svg)
 
-![DUBAI ENERGY INTELLIGENCE interface preview](assets/dashboard-preview.svg)
-
-> This is an illustrative interface preview, not a screenshot of a running deployment. Charts and metrics populate only after the app connects to or receives the official source data.
+> Illustrative interface preview only; not a screenshot of a running app.
 
 ## Deployment
-
-- **Target Streamlit URL:** [https://dubai-energy-intelligence.streamlit.app](https://dubai-energy-intelligence.streamlit.app) — reserved as the intended public URL; it is **not live until Community Cloud deployment is completed**.
-- **Deploy from GitHub:** [Open Streamlit Community Cloud](https://share.streamlit.io/).
 - Entrypoint: `app.py` · Branch: `main` · Dependencies: `requirements.txt`.
-- Step-by-step instructions: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+- [Deploy with Streamlit Community Cloud](https://share.streamlit.io/).
+- Intended URL: `https://dubai-energy-intelligence.streamlit.app` (only valid if available and assigned during deployment).
+
+## Scope boundaries
+This is a UAE public-statistics analytics product, not a DEWA customer portal or building-energy management system. It does not provide building smart-meter readings, leak detection, tenant bills or carbon emissions unless suitable source data and emissions factors are separately supplied.
 
 ## Stack
-Python · Streamlit · Pandas · Plotly · Requests · SDMX
-
-## Business value
-Demonstrates energy-sector KPI design, official-data integration, time-series analysis, sustainability reporting literacy and transparent communication of data coverage.
+Python · Streamlit · Pandas · Plotly · OpenPyXL
