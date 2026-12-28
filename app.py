@@ -3,14 +3,15 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-st.set_page_config(page_title="Dubai Energy Intelligence",page_icon="⚡",layout="wide")
+st.set_page_config(page_title="Dubai Energy Intelligence",page_icon="⚡",layout="wide", initial_sidebar_state="collapsed")
 ROOT=Path(__file__).parent
 DATA=ROOT/"data"
 cons=pd.read_csv(DATA/"consumption_uae_sector.csv")
 gen=pd.read_csv(DATA/"generation_uae_fuel.csv")
 st.markdown("""
 <style>
-.block-container{padding-top:2rem;padding-bottom:3rem;max-width:1450px}
+.block-container{padding:1.5rem clamp(1rem,3vw,2.5rem) 3rem;max-width:1500px}
+@media(max-width:760px){.block-container{padding:1rem .85rem 2rem}.hero{padding:20px 18px!important}.hero h1{font-size:clamp(25px,7vw,34px)!important}.hero p{font-size:13px}div[data-testid="stMetric"]{padding:10px!important}div[data-testid="stMetricLabel"] p{font-size:12px!important}div[data-testid="stMetricValue"]{font-size:clamp(17px,4.5vw,25px)!important;white-space:normal!important;overflow-wrap:anywhere}section[data-testid="stSidebar"]{min-width:0!important}}
 .hero{padding:28px 32px;border-radius:18px;background:linear-gradient(115deg,#062f2c,#0e766e);color:#fff;margin-bottom:18px}
 .hero .eyebrow{font-size:11px;letter-spacing:2px;color:#a7f3d0;font-weight:700}
 .hero h1{font-size:38px;margin:6px 0;color:#fff}
@@ -27,7 +28,7 @@ with tab1:
     selected_year=st.select_slider("Year",options=years,value=max(years))
     view=cons[cons.year.eq(selected_year)].copy()
     total=view.value_gwh.sum()
-    k1,k2,k3=st.columns(3)
+    k1,k2=st.columns(2)\nk3=st.columns(1)[0]
     k1.metric("Year",str(selected_year))
     k2.metric("Sector observations",f"{len(view):,}")
     k3.metric("Sum of listed sectors",f"{total:,.1f} GWh")
@@ -45,7 +46,7 @@ with tab2:
     total=gen[gen.fuel.eq("Total")].sort_values("year")
     fuels=gen[~gen.fuel.eq("Total")]
     latest=int(gen.year.max())
-    k1,k2,k3=st.columns(3)
+    k1,k2=st.columns(2)\n    k3=st.columns(1)[0]
     latest_total=float(total.loc[total.year.eq(latest),"value_gwh"].iloc[0])
     k1.metric("Latest year",str(latest))
     k2.metric("Reported generation",f"{latest_total:,.1f} GWh")
