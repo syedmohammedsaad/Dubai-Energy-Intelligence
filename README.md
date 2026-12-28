@@ -28,10 +28,11 @@ streamlit run app.py
 ## Input
 Upload a real official UAE.Stat CSV/XLSX export. Map the time period and observation value, then optionally map category, geography and unit. The app does not combine unlike units or infer missing values.
 
-## Dashboard preview
-![Dubai Energy Intelligence interface preview](assets/dashboard-preview.svg)
+## Data visualisation preview
 
-> Illustrative interface preview only; not a screenshot of a running app.
+![Dubai-Energy-Intelligence source-data visualisation](assets/dashboard-preview.svg)
+
+> Static chart preview generated from the bundled repository CSV data. Open the live Streamlit dashboard above for the interactive version.
 
 ## Deployment
 - Entrypoint: `app.py` · Branch: `main` · Dependencies: `requirements.txt`.
