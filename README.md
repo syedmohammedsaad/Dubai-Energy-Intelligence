@@ -3,7 +3,7 @@
 
 An analyst-facing dashboard for exploring published UAE government electricity and renewable-energy statistics from genuine FCSC / UAE.Stat exports.
 
-> **Data integrity:** Upload an official CSV/XLSX export from UAE.Stat. The app does not fabricate meter readings, consumption values or emissions estimates. It does not currently call the FCSC API automatically.
+> **Bundled data:** The dashboard opens with verified source-derived FCSC/UAE.Stat extracts. The consumption view contains national UAE sector observations for 2012–2023; the generation view contains national fuel observations for 2021–2023. Both use GWh. No fabricated meter readings or emissions estimates are added.
 
 ## Live deployment
 [Open Dubai Energy Intelligence](https://dubai-energy-intelligence-zve3fdki6whbjgkfstlbci.streamlit.app/)
